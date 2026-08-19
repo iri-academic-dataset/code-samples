@@ -1,0 +1,12 @@
+                       Brand x Market beer aggregation (IRI UPC-store-week -> brand-market-year)
+
+   MARKET_NAME       BRAND   MarketShare    U      D      V  Price  Feature  Display  PriceRed    lat      lon
+CHICAGO         BudLight    0.6705882353   95  427.5  142.5      3        1        0         1  41.84   -87.88
+PHOENIX, AZ     BudLight             0.5   80    360    120      3        0        0         0  32.85  -111.59
+SEATTLE/TACOMA  CoorsLight  0.4285714286   45  202.5     45    4.5        0        0         0  47.57  -122.25
+CHICAGO         MillerLite  0.3294117647   70    280     70      4        0        0         0  41.84   -87.88
+SEATTLE/TACOMA  MillerLite  0.5714285714   60    240     60      4        1        1         1  47.57  -122.25
+BOSTON          SamAdams               1   30    120     30      4        0        0         0  42.25   -71.17
+PHOENIX, AZ     SamAdams             0.5  120    480    120      4        0        0         0  32.85  -111.59
+
+

@@ -1,0 +1,259 @@
+NOTE: Option OBS changed to 100.
+NOTE: Option CPUCOUNT changed to 2.
+NOTE: DATA Attributes
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: Read 7 rows from DATALINES.
+NOTE: Wrote Attributes (7 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Sku2BrandTemp
+
+
+NOTE: Read 7 rows from Attributes.
+NOTE: Wrote Sku2BrandTemp (7 rows, 8 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Sku2Brand
+
+
+NOTE: Read 7 rows from Sku2BrandTemp.
+NOTE: Wrote Sku2Brand (7 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Store2Market
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: Read 7 rows from DATALINES.
+NOTE: Wrote Store2Market (7 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=Store2Market
+
+NOTE: Read 7 rows from Store2Market.
+NOTE: Wrote Store2Market (7 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA time
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: Read 6 rows from DATALINES.
+NOTE: Wrote time (6 rows, 1 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Week2Year
+
+
+NOTE: Read 6 rows from time.
+NOTE: Wrote Week2Year (6 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Week2Year
+
+
+NOTE: Read 6 rows from Week2Year.
+NOTE: Wrote Week2Year (6 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA StoreDataRaw
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: Read 7 rows from DATALINES.
+NOTE: Wrote StoreDataRaw (7 rows, 11 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=StoreDataRaw
+
+NOTE: Read 7 rows from StoreDataRaw.
+NOTE: Wrote StoreDataRaw (7 rows, 11 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=Sku2Brand
+
+NOTE: Read 7 rows from Sku2Brand.
+NOTE: Wrote Sku2Brand (7 rows, 6 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA StoreDataRawTemp
+
+NOTE: Stream 1 processed 7 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 2 processed 7 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote StoreDataRawTemp (7 rows, 9 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=StoreDataRawTemp
+
+NOTE: Read 7 rows from StoreDataRawTemp.
+NOTE: Wrote StoreDataRawTemp (7 rows, 9 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset Move_Br_St_Wk has 7 observations and 11 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC DATASETS library=WORK
+
+NOTE: 
+                       Directory
+
+       Libref             WORK
+       Engine             AVRO
+       Physical Name      /tmp/work/r_85dcf0050f5b4cc1b2c5bec98fcf2b1f/work/be907066-6840-4c06-9ed7-8868b8e4d475
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    ATTRIBUTES                       DATA
+       2    MOVE_BR_ST_WK                    DATA
+       3    SKU2BRAND                        DATA
+       4    SKU2BRANDTEMP                    DATA
+       5    STORE2MARKET                     DATA
+       6    STOREDATARAW                     DATA
+       7    STOREDATARAWTEMP                 DATA
+       8    TIME                             DATA
+       9    WEEK2YEAR                        DATA
+
+NOTE: Deleting SKU2BRANDTEMP (memtype=DATA).
+NOTE: Deleting ATTRIBUTES (memtype=DATA).
+NOTE: Deleting STOREDATARAW (memtype=DATA).
+NOTE: Deleting STOREDATARAWTEMP (memtype=DATA).
+NOTE: 4 dataset(s) deleted.
+NOTE: PROC SORT data=Move_Br_St_Wk
+
+NOTE: Read 7 rows from Move_Br_St_Wk.
+NOTE: Wrote Move_Br_St_Wk (7 rows, 11 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=Store2Market
+
+NOTE: Read 7 rows from Store2Market.
+NOTE: Wrote Store2Market (7 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA MoveTemp
+
+NOTE: Stream 1 processed 7 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 2 processed 7 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote MoveTemp (7 rows, 14 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=MoveTemp
+
+NOTE: Read 7 rows from MoveTemp.
+NOTE: Wrote MoveTemp (7 rows, 14 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset Move_Br_Mkt_Wk has 7 observations and 11 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC DATASETS library=WORK
+
+NOTE: 
+                       Directory
+
+       Libref             WORK
+       Engine             AVRO
+       Physical Name      /tmp/work/r_85dcf0050f5b4cc1b2c5bec98fcf2b1f/work/be907066-6840-4c06-9ed7-8868b8e4d475
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    MOVETEMP                         DATA
+       2    MOVE_BR_MKT_WK                   DATA
+       3    MOVE_BR_ST_WK                    DATA
+       4    SKU2BRAND                        DATA
+       5    STORE2MARKET                     DATA
+       6    TIME                             DATA
+       7    WEEK2YEAR                        DATA
+
+NOTE: Deleting MOVETEMP (memtype=DATA).
+NOTE: Deleting MOVE_BR_ST_WK (memtype=DATA).
+NOTE: 2 dataset(s) deleted.
+NOTE: PROC SORT data=Move_Br_Mkt_Wk
+
+NOTE: Read 7 rows from Move_Br_Mkt_Wk.
+NOTE: Wrote Move_Br_Mkt_Wk (7 rows, 11 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset Move_Br_Mkt_Yr has 7 observations and 10 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset mkttot has 4 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA Move_Br_Mkt_Yr
+
+NOTE: Stream 1 processed 7 rows, max BY-group size: 2 (O(1) memory verified)
+NOTE: Stream 2 processed 4 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote Move_Br_Mkt_Yr (7 rows, 14 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Coord
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: Read 4 rows from DATALINES.
+NOTE: Wrote Coord (4 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=Move_Br_Mkt_Yr
+
+NOTE: Read 7 rows from Move_Br_Mkt_Yr.
+NOTE: Wrote Move_Br_Mkt_Yr (7 rows, 14 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=Coord
+
+NOTE: Read 4 rows from Coord.
+NOTE: Wrote Coord (4 rows, 3 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA Move_Br_Mkt_Yr2
+
+NOTE: Stream 1 processed 7 rows, max BY-group size: 2 (O(1) memory verified)
+NOTE: Stream 2 processed 4 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote Move_Br_Mkt_Yr2 (7 rows, 12 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=Move_Br_Mkt_Yr2
+
+NOTE: Read 7 rows from Move_Br_Mkt_Yr2.
+NOTE: Wrote Move_Br_Mkt_Yr2 (7 rows, 12 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC DATASETS library=WORK
+
+NOTE: 
+                       Directory
+
+       Libref             WORK
+       Engine             AVRO
+       Physical Name      /tmp/work/r_85dcf0050f5b4cc1b2c5bec98fcf2b1f/work/be907066-6840-4c06-9ed7-8868b8e4d475
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    COORD                            DATA
+       2    MKTTOT                           DATA
+       3    MOVE_BR_MKT_WK                   DATA
+       4    MOVE_BR_MKT_YR                   DATA
+       5    MOVE_BR_MKT_YR2                  DATA
+       6    SKU2BRAND                        DATA
+       7    STORE2MARKET                     DATA
+       8    TIME                             DATA
+       9    WEEK2YEAR                        DATA
+
+NOTE: Deleting COORD (memtype=DATA).
+NOTE: Deleting MKTTOT (memtype=DATA).
+NOTE: Deleting MOVE_BR_MKT_WK (memtype=DATA).
+NOTE: 3 dataset(s) deleted.
+NOTE: PROC PRINT data=Move_Br_Mkt_Yr2
+
+NOTE: PROC PRINT completed: 7 observations printed, 12 variables
+
