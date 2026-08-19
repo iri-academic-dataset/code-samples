@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_beer_aggregation",
+  "source_file": "sas/bartbronnenberg/AggregationIRIDataSet.sas",
+  "source_blob_sha": "3f890d68818a8b45808e435949f2d182643022c3",
+  "source_commit": "75eda1054da9ac770c0a6236e479b7f380e2f75b",
+  "notes": "Bart Bronnenberg's UPC-store-week -> brand-market-year aggregation pipeline for the IRI Academic Dataset (beer category). The original reads four inputs from a DUA-licensed mount (V:\\AcademicDataBaseIRIFiveYears\\..., W:\\DataIRI\\...) via PROC IMPORT (xls) and infile-filevar indirection over external files; none of that data ships in the repo (it's restricted under IRI's Data Use Agreement) so all four reads (Attributes/SKU table, Store2Market, time/IRIweeks, StoreDataRaw movement) were replaced with small inline DATALINES blocks matching the same column layout and variable typing the rest of the script expects. All transformation logic is unchanged: BRAND aggregation via Sku2Brand, FEAT/DISP/PRED dummies, PROC SUMMARY rollups store->market->year, MarketShare/Price/Feature/Display/PriceRed ratios, and the lat/lon coordinate merge (the Coord DATALINES block was already inline in the original and is trimmed here to just the four markets present in the mock data). PROC EXPORT to .xls was swapped for PROC PRINT so the result appears in the run log. F's original fixed-column input ($47-51) was swapped to list input since it depended on the exact byte layout of the real IRI extract, which doesn't apply to fabricated inline data."
+}

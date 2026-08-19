@@ -1,0 +1,13 @@
+{
+  "_captured_at": "2026-08-19T05:30:00Z",
+  "_captured_run_id": "r_85dcf0050f5b4cc1b2c5bec98fcf2b1f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote Attributes (7 rows, 7 columns).",
+    "NOTE: Wrote Sku2Brand (7 rows, 6 columns).",
+    "NOTE: Wrote Move_Br_Mkt_Yr2 (7 rows, 12 columns)."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
